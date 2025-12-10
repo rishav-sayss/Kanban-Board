@@ -1,0 +1,254 @@
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: black;
+    padding: 20px;
+}
+
+main nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    color: white;
+    position:sticky;
+    top: 0;
+    background-color: black;
+}
+
+main nav .left {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+main nav .right button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+section {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 30px;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+section .column {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: rgb(75, 75, 62);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+section .column.hover-over {
+    border: 2px dashed rgb(255, 255, 255);
+    scale: 1.05;
+}
+
+section .column .heading {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+
+section .column .heading .left {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+section .column .heading .right {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+section .column .task {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+    background-color: rgb(65, 59, 59);
+    color: white;
+    border-radius: 10px;
+    cursor: grab;
+}
+
+section .column .task h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+section .column .task p {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+section .column .task button {
+    align-self: flex-end;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgb(203, 21, 21);
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal{
+    width: 100vw;
+    height: 100vh;
+    position:fixed;
+    top: 0;  
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+.modal.active{
+    display: flex;
+}
+.modal .modal-bg{
+    width: 100vw;
+    height: 100vh;
+    background: rgba(50, 50, 50, 0.53);
+    position: absolute;
+    backdrop-filter: blur(5px);
+}
+.modal .center{
+    background-color: rgb(97, 87, 87);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 10px;
+    z-index: 10;
+}
+.modal .center input,.modal .center textarea, .modal .center{
+    border: none;
+    outline: none;
+    padding: 10px;
+    border-radius: 5px;
+    color: rgb(88, 77, 77); 
+    font-size: 20px;
+}
+.modal .center button{
+    padding: 10px 20px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ----------- Responsive Styles ----------- */
+
+/* For tablets and below */
+@media (max-width: 900px) {
+    section {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    main nav .left {
+        font-size: 24px;
+    }
+
+    main nav .right button {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    section .column .heading .left,
+    section .column .heading .right {
+        font-size: 24px;
+    }
+
+    section .column .task h2 {
+        font-size: 24px;
+    }
+
+    section .column .task p {
+        font-size: 18px;
+    }
+}
+
+/* For mobile screens */
+@media (max-width: 600px) {
+
+    main {
+        padding: 10px;
+    }
+
+    main nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+    }
+
+    main nav .left {
+        font-size: 22px;
+    }
+
+    section {
+        padding: 0;
+        gap: 15px;
+    }
+
+    section .column {
+        padding: 15px;
+    }
+
+    section .column .task {
+        padding: 15px;
+    }
+
+    section .column .task h2 {
+        font-size: 20px;
+    }
+
+    section .column .task p {
+        font-size: 16px;
+    }
+
+    section .column .task button {
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+
+    .modal .center {
+        width: 90%;
+    }
+
+    .modal .center input,
+    .modal .center textarea {
+        font-size: 16px;
+    }
+    img{
+        
+    }
+}
